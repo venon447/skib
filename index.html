@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Valentine 💞</title>
+<style>
+  body{
+    margin:0;
+    background: linear-gradient(135deg,#f6d365,#fda085);
+    font-family: "Poppins", sans-serif;
+    text-align:center;
+    overflow:hidden;
+    color:#5a2a1e;
+  }
+  h1{
+    margin-top:40px;
+    font-size:3rem;
+  }
+  #yesBtn{
+    background:#c94b6a;
+    color:white;
+    border:none;
+    padding:18px 45px;
+    font-size:1.6rem;
+    border-radius:20px;
+    cursor:pointer;
+    transition:0.3s;
+  }
+  #yesBtn:hover{transform:scale(1.15);}
+  .heart{
+    position:absolute;
+    font-size:2rem;
+    animation:float 6s linear infinite;
+    opacity:0.8;
+  }
+  @keyframes float{
+    0%{transform:translateY(100vh);}
+    100%{transform:translateY(-10vh);}
+  }
+  #gifts img{
+    width:140px;
+    margin:20px;
+    cursor:pointer;
+    animation:pop 0.8s ease forwards;
+  }
+  @keyframes pop{
+    from{transform:scale(0);opacity:0;}
+    to{transform:scale(1);opacity:1;}
+  }
+  #message{
+    font-size:2rem;
+    margin-top:30px;
+  }
+  #back{
+    font-size:2.5rem;
+    cursor:pointer;
+    margin-top:25px;
+    display:none;
+  }
+</style>
+</head>
+
+<body>
+
+<h1>Will You Be My Valentine? 💕</h1>
+<button id="yesBtn">Yes 💖</button>
+
+<div id="gifts"></div>
+<div id="message"></div>
+<div id="back">⬅️ Back to gifts</div>
+
+<audio id="music" loop>
+  <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+  setInterval(()=>{
+    const h=document.createElement("div");
+    h.className="heart";
+    h.innerHTML="💛";
+    h.style.left=Math.random()*100+"vw";
+    document.body.appendChild(h);
+    setTimeout(()=>h.remove(),7000);
+  },400);
+
+  const yesBtn=document.getElementById("yesBtn");
+  const giftsDiv=document.getElementById("gifts");
+  const msg=document.getElementById("message");
+  const back=document.getElementById("back");
+  const music=document.getElementById("music");
+
+  const gifts = [
+    {img:"gift1.png", text:"Flowers for someone so special 🌸"},
+    {img:"gift2.png", text:"You hold my heart 💖"},
+    {img:"gift3.png", text:"A gift full of love 🎁"}
+  ];
+
+  yesBtn.onclick = () => {
+    yesBtn.style.display = "none";
+    music.play();
+    showGifts();
+  };
+
+  function showGifts(){
+    giftsDiv.innerHTML="";
+    msg.innerHTML="";
+    back.style.display="none";
+    gifts.forEach(g=>{
+      const img = document.createElement("img");
+      img.src = g.img;
+      giftsDiv.appendChild(img);
+      img.onclick = () => {
+        giftsDiv.innerHTML="";
+        msg.innerHTML = g.text;
+        back.style.display="block";
+      };
+    });
+  }
+
+  back.onclick = showGifts;
+</script>
+
+</body>
+</html>
